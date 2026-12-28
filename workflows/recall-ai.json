@@ -1,5 +1,5 @@
 {
-  "name": "AI Employees Morning Report (RECALL.AI)",
+  "name": "AI Employees Morning Report (RECALL.AI)- Teams",
   "nodes": [
     {
       "parameters": {},
@@ -604,14 +604,14 @@
       "parameters": {
         "method": "POST",
         "url": "=https://{{ $(\"Settings\").first().json.recall_region.trim() }}.recall.ai/api/v1/bot/",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({ meeting_url: $json.meeting_url, bot_name: $(\"Settings\").first().json.bot_name, recording_config: null, variant: { zoom: \"web_4_core\", microsoft_teams: \"web_4_core\" }, output_media: { audio: { kind: \"elevenlabs\", config: { agent_id: $json.voice_agent_id, dynamic_variables: { daily_report: $(\"Final Morning Report\").first().json.morning_report } } } }, automatic_leave: { everyone_left_timeout: { timeout: 2, activate_after: 1 } } }) }}",
+        "jsonBody": "={{ JSON.stringify({ meeting_url: $json.meeting_url, bot_name: $(\"Settings\").first().json.bot_name, recording_config: { retention: null, video_mixed_layout: \"audio_only\" }, variant: { zoom: \"web_4_core\", microsoft_teams: \"web_4_core\" }, output_media: { audio: { kind: \"elevenlabs\", config: { agent_id: $json.voice_agent_id, dynamic_variables: { daily_report: $(\"Final Morning Report\").first().json.morning_report } } } }, automatic_leave: { everyone_left_timeout: { timeout: 2, activate_after: 1 } } }) }}",
         "options": {
           "timeout": 30000
-        },
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth"
+        }
       },
       "id": "7f508af9-4e8d-4a24-985b-ef93509d3b83",
       "name": "Send Recall Bot to Meeting",
@@ -659,7 +659,7 @@
     },
     {
       "parameters": {
-        "content": "## AI employees morning report (RECALL.AI)\nRecall.ai joins Teams or Zoom. An ElevenLabs voice agent called Alex presents the report and answers questions. There is no video face. Not published, so it only runs when you click Execute.\n\n**Before the first call**\n1. **Recall dashboard:** open Agents > ElevenLabs, save your ElevenLabs key and pick the data region that matches your ElevenLabs account.\n2. **Recall key in n8n:** Header Auth credential, name `Authorization`, value `Token YOUR_KEY`. Use it in **Send Recall Bot to Meeting**. `recall_region` must match your Recall account.\n3. **Meeting:** paste one link into `teams_link` or `zoom_link`. Start with Teams. Zoom also needs Zoom app credentials added in the Recall dashboard.\n\nStart the meeting, run this, then admit the bot. Use a private meeting: the report has client and team details.\n\n**After the first run:** copy `voice_agent_id_to_copy_into_settings` from **Bot Sent** into `voice_agent_id`, so the agent is not created twice. After that, change Alex's instructions, greeting and voice in ElevenLabs.\n\nIf both links are filled in, two calls start. Recall recording is off. The voice stops after 10 minutes.",
+        "content": "## AI employees morning report (RECALL.AI)\nRecall.ai joins Teams or Zoom. An ElevenLabs voice agent called Alex presents the report and answers questions. There is no video face. Not published, so it only runs when you click Execute.\n\n**Before the first call**\n1. **Recall dashboard:** open Agents > ElevenLabs, save your ElevenLabs key and pick the data region that matches your ElevenLabs account.\n2. **Recall key in n8n:** Header Auth credential, name `Authorization`, value `Token YOUR_KEY`. Use it in **Send Recall Bot to Meeting**. `recall_region` must match your Recall account.\n3. **Meeting:** paste one link into `teams_link` or `zoom_link`. Start with Teams. Zoom also needs Zoom app credentials added in the Recall dashboard.\n\nStart the meeting, run this, then admit the bot. Use a private meeting: the report has client and team details.\n\n**After the first run:** copy `voice_agent_id_to_copy_into_settings` from **Bot Sent** into `voice_agent_id`, so the agent is not created twice. After that, change Alex's instructions, greeting and voice in ElevenLabs.\n\nIf both links are filled in, two calls start. Recall captures audio so Alex can hear, but stores no recording. Do not set `recording_config` to null, or Alex goes deaf. The voice stops after 10 minutes.",
         "height": 460,
         "width": 800,
         "color": 4

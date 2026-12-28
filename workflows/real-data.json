@@ -1,5 +1,5 @@
 {
-  "name": "AI Employees Morning Report (REAL DATA)",
+  "name": "AI Employees Morning Report (REAL DATA) - Zoom - Tavus",
   "nodes": [
     {
       "parameters": {},
@@ -531,14 +531,14 @@
       "parameters": {
         "method": "POST",
         "url": "https://tavusapi.com/v2/conversations",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ pal_id: $json.pal_id || $(\"Settings\").first().json.pal_id.trim(), meeting_url: $(\"Settings\").first().json.meeting_link.trim(), conversation_name: \"Morning report\", conversational_context: $(\"Final Morning Report\").first().json.morning_report, custom_greeting: \"Good morning Sriram. Your morning report is ready. Shall I start with what needs your decision?\", properties: { max_call_duration: 600, enable_recording: false } }) }}",
         "options": {
           "timeout": 30000
-        },
-        "authentication": "genericCredentialType",
-        "genericAuthType": "httpHeaderAuth"
+        }
       },
       "id": "7fed16f7-5a52-406d-8c48-736761d15bfe",
       "name": "Send Avatar to Zoom Call",
