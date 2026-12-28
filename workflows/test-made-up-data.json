@@ -516,7 +516,7 @@
         "method": "POST",
         "url": "https://tavusapi.com/v2/pals",
         "authentication": "genericCredentialType",
-        "genericAuthType": "httpTemplatedCustomAuth",
+        "genericAuthType": "httpHeaderAuth",
         "sendBody": true,
         "specifyBody": "json",
         "jsonBody": "={{ JSON.stringify({ pal_name: \"AI Chief of Staff\", system_prompt: $(\"Settings\").first().json.system_prompt, pipeline_mode: \"full\", default_face_id: $(\"Settings\").first().json.face_id, layers: { conferencing: { username: $(\"Settings\").first().json.username, allowlist: [\"you@example.com\"] } } }) }}",
